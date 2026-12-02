@@ -254,17 +254,17 @@ body.is-locked {
   background-color: transparent;
   translate: 0px 0px;
   rotate: 0deg;
-  /* Closing: smoothly glide back to header position while spinning 360deg back */
-  transition: rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0s,
-    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+  /* Closing: smoothly roll back to header position in reverse */
+  transition: rotate 1s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    translate 1s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
 
 .menu-trigger.is-spin {
   translate: var(--drawer-x-shift, 0px) 0px;
-  rotate: 360deg;
-  /* Opening: glide cleanly to align with drawer +/- column while spinning 360deg */
-  transition: rotate 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s,
-    translate 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
+  rotate: var(--drawer-x-spin, 360deg);
+  /* Opening: smoothly roll across to align with drawer +/- column */
+  transition: rotate 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.24s,
+    translate 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
 }
 
 .menu-trigger__bar {

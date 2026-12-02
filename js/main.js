@@ -1051,7 +1051,10 @@
         naturalCenterX = btnRect.left + btnRect.width / 2;
       }
       const dx = Math.round(targetCenterX - naturalCenterX);
+      const absDx = Math.abs(dx);
+      const turns = absDx >= 220 ? 3 : absDx >= 80 ? 2 : 1;
       openBtn.style.setProperty("--drawer-x-shift", dx + "px");
+      openBtn.style.setProperty("--drawer-x-spin", turns * 360 + "deg");
     };
 
     const openDrawer = () => {
