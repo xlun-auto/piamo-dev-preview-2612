@@ -1,0 +1,28 @@
+# ==========================================================================
+# PIAMO LIFTING Renewal - .gitignore
+# Protect large source design files & keep repository lightweight for Pages
+# ==========================================================================
+
+# Large original design & media source files (MUST NOT be uploaded)
+*.fig
+*.psd
+*.ai
+*.zip
+*.rar
+*.7z
+*.mp4
+*.mov
+assets/reference/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Dependencies & temporary files
+node_modules/
+tmp/
+temp/
