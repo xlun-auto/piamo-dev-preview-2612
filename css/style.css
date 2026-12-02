@@ -252,15 +252,19 @@ body.is-locked {
   align-items: center;
   justify-content: center;
   background-color: transparent;
+  translate: 0px 0px;
   rotate: 0deg;
-  /* Closing reverse 360deg spin while still in X shape */
-  transition: rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+  /* Closing: smoothly glide back to header position while spinning 360deg back */
+  transition: rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
 
 .menu-trigger.is-spin {
+  translate: var(--drawer-x-shift, 0px) 0px;
   rotate: 360deg;
-  /* Opening 360deg spin starts right as bars cross into X */
-  transition: rotate 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
+  /* Opening: glide cleanly to align with drawer +/- column while spinning 360deg */
+  transition: rotate 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s,
+    translate 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
 }
 
 .menu-trigger__bar {

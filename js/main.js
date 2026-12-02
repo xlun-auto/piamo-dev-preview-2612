@@ -1032,6 +1032,28 @@
       }
     };
 
+    const updateDrawerXAlignment = () => {
+      // Align the morphed X center directly above the drawer's +/- icon column on EVERY viewport width (375px ~ 4K)
+      const isMobile = window.innerWidth <= 767;
+      const drawerRightPad = isMobile ? 24 : 52;
+      const targetCenterX = window.innerWidth - drawerRightPad - 10; // 10px = half of .drawer-acc-icon (20px)
+
+      // Compute natural (unshifted) center X of #menu-open-btn from .header-inner (immune to button transitions)
+      const headerInner = header ? header.querySelector(".header-inner") : null;
+      let naturalCenterX;
+      if (headerInner) {
+        const innerRect = headerInner.getBoundingClientRect();
+        const innerPadRight = parseFloat(window.getComputedStyle(headerInner).paddingRight) || 0;
+        // #menu-open-btn is 44px wide with margin-right: -6px at the right edge of .header-inner content
+        naturalCenterX = innerRect.right - innerPadRight + 6 - 22;
+      } else {
+        const btnRect = openBtn.getBoundingClientRect();
+        naturalCenterX = btnRect.left + btnRect.width / 2;
+      }
+      const dx = Math.round(targetCenterX - naturalCenterX);
+      openBtn.style.setProperty("--drawer-x-shift", dx + "px");
+    };
+
     const openDrawer = () => {
       clearDrawerTimers();
       isDrawerWantedOpen = true;
@@ -1048,7 +1070,9 @@
         );
       }
 
-      // Phase 1: Morph black 3-bar -> black X & spin 360deg (no gray circle)
+      updateDrawerXAlignment();
+
+      // Phase 1: Morph black 3-bar -> black X & spin 360deg while gliding to +/- column
       openBtn.classList.remove("is-x-red");
       openBtn.classList.add("is-active", "is-spin");
       openBtn.setAttribute("aria-expanded", "true");
@@ -1070,6 +1094,12 @@
         openBtn.classList.add("is-x-red");
       }, 1250);
     };
+
+    window.addEventListener("resize", () => {
+      if (isDrawerWantedOpen) {
+        updateDrawerXAlignment();
+      }
+    });
 
     const closeDrawer = () => {
       clearDrawerTimers();
