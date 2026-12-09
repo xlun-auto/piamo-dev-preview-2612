@@ -755,27 +755,28 @@ body.is-locked {
 
 .hero-card--light {
   background-color: #f3f5f7;
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: 0.418fr 0.582fr;
 }
 
 .hero-card--light .hero-card__content {
-  padding: 56px 20px 56px 84px;
+  padding: 56px 20px 56px 76px;
 }
 
 .hero-card--light .hero-card__visual {
-  padding: 0 12px 0 0;
+  padding: 0;
+  height: 518px;
   align-items: stretch;
   justify-content: flex-end;
 }
 
 .hero-card--light .hero-card__img {
-  width: auto;
+  width: 100%;
   height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  object-position: center center;
-  align-self: center;
+  object-position: right center;
+  align-self: stretch;
 }
 
 .hero-card__content {
@@ -829,7 +830,7 @@ body.is-locked {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 20px 24px 0 0;
+  padding: 0 24px 0 0;
   overflow: hidden;
 }
 
@@ -918,7 +919,7 @@ body.is-locked {
 
 .intro-statement__title {
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.4;
   color: var(--color-text);
 }
@@ -971,7 +972,7 @@ body.is-locked {
 
 .product-card {
   position: relative;
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
   background-color: var(--color-surface);
   transition: transform var(--transition), box-shadow var(--transition);
@@ -2102,6 +2103,7 @@ body.is-locked {
   }
 
   .hero-card--light .hero-card__visual {
+    height: auto;
     padding: 0 16px 16px;
     justify-content: center;
   }

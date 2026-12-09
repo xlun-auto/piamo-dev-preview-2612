@@ -38,11 +38,11 @@
         },
         {
           title: "SINBITA<br />CX 4.4",
-          subtitle: 'NEW <span class="text-red">BODY CONTOURING</span> SYSTEM',
+          subtitle: "FNB_Whole body",
         },
         {
           title: "SINBITA<br />TX 4.4",
-          subtitle: 'FACE AND <span class="text-red">BODY CONTOURING</span>',
+          subtitle: "FNB_Face &amp; Body",
         },
       ],
       drawerAuthBtn: "Doctor License / Buyer Verification",
