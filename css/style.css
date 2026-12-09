@@ -1356,13 +1356,13 @@ body.is-locked {
 .patent-sub {
   font-size: 15px;
   line-height: 1.8;
-  color: var(--color-text-muted);
+  color: #999999;
 }
 
 .patent-count {
   font-size: 20px;
-  font-weight: 800;
-  color: #555555;
+  font-weight: 700;
+  color: #999999;
 }
 
 .patent-sub--dark {
