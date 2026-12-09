@@ -7,6 +7,23 @@
    - Path Rule: Strictly relative paths only
    ========================================================================== */
 
+/* Sub-Page Header Background (#F3F5F7 — 1:1 Figma seamless match with Hero) */
+.site-header {
+  background-color: rgba(243, 245, 247, 0.96);
+}
+
+.site-header.is-drawer-open {
+  background-color: rgba(243, 245, 247, 0);
+}
+
+.site-header .lang-pill {
+  background-color: transparent;
+}
+
+.site-header .lang-pill:hover {
+  background-color: #111111;
+}
+
 /* Clean Under-Preparation Notice for Temporary Pages (PIAMO PICA / PIAMO FORTE) */
 .sub-wip-section {
   min-height: 54vh;
@@ -15,7 +32,6 @@
   justify-content: center;
   padding: 96px 24px;
   background-color: #f3f5f7;
-  border-top: 1px solid #eceff3;
 }
 
 .sub-wip-card {
@@ -70,7 +86,6 @@
 
 .sub-hero {
   background-color: #f3f5f7;
-  border-top: 1px solid #eceff3;
   padding-block: 0;
   overflow: hidden;
 }
