@@ -7,9 +7,10 @@
    - Path Rule: Strictly relative paths only
    ========================================================================== */
 
-/* Sub-Page Header Background (#F3F5F7 — 1:1 Figma seamless match with Hero) */
+/* Sub-Page Header Background (#F3F5F7 — 1:1 Figma seamless match with Hero + 1px hairline) */
 .site-header {
   background-color: rgba(243, 245, 247, 0.96);
+  border-bottom: 1px solid #dcdfe4;
 }
 
 .site-header.is-drawer-open {
@@ -327,6 +328,20 @@
   border-bottom: none;
 }
 
+/* Figma 1px Container Divider Line between adjacent white clinical blocks */
+.mod-section--divider-top {
+  padding-top: 0;
+}
+
+.mod-section--divider-top > .container::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: #d1d1d1;
+  margin-bottom: 68px;
+}
+
 .mod-center-intro-wrap {
   max-width: 1080px;
   margin: 0 auto 56px;
@@ -421,6 +436,8 @@
 
 .mod-visual {
   width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -432,6 +449,7 @@
   height: auto;
   display: block;
   object-fit: contain;
+  object-position: center top;
   border-radius: 10px;
 }
 
@@ -446,6 +464,7 @@
   height: auto;
   display: block;
   object-fit: contain;
+  object-position: center top;
   border-radius: 10px;
 }
 
@@ -479,6 +498,8 @@
 .mod-video-card {
   position: relative;
   width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
   aspect-ratio: 16 / 11;
   border-radius: 10px;
   border: 1px solid #d1d5db;
