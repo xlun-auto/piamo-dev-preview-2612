@@ -755,11 +755,27 @@ body.is-locked {
 
 .hero-card--light {
   background-color: #f3f5f7;
+  grid-template-columns: 0.92fr 1.08fr;
+}
+
+.hero-card--light .hero-card__content {
+  padding: 56px 20px 56px 84px;
 }
 
 .hero-card--light .hero-card__visual {
-  padding: 0;
-  align-items: center;
+  padding: 0 12px 0 0;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.hero-card--light .hero-card__img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  align-self: center;
 }
 
 .hero-card__content {
@@ -1098,12 +1114,16 @@ body.is-locked {
   margin: 0 auto;
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
-  align-items: center;
+  align-items: stretch;
 }
 
 .tech-content {
   padding: 64px 48px 64px 80px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .tech-content__desc {
@@ -1116,6 +1136,9 @@ body.is-locked {
 .tech-media {
   width: 100%;
   height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .tech-media__img {
@@ -1126,11 +1149,12 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   CEO's History (Left full-bleed building + Right tabs & timeline)
+   CEO's History (Left full-height building + Right tabs & timeline, seamless edges)
    ========================================================================== */
 
 .history-section {
   background-color: #ffffff;
+  overflow: hidden;
 }
 
 .history-grid {
@@ -1138,12 +1162,15 @@ body.is-locked {
   margin: 0 auto;
   display: grid;
   grid-template-columns: 560px minmax(0, 1fr);
-  align-items: center;
+  align-items: stretch;
 }
 
 .history-media {
   width: 100%;
   height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
 }
 
 .history-media__img {
@@ -1154,7 +1181,10 @@ body.is-locked {
 }
 
 .history-content {
-  padding: 72px 110px 72px 64px;
+  padding: 48px 110px 48px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .history-eyebrow {
@@ -2060,13 +2090,32 @@ body.is-locked {
     gap: 12px;
   }
 
-  .hero-card {
+  .hero-card,
+  .hero-card--light {
     grid-template-columns: 1fr;
     height: auto;
   }
 
-  .hero-card__content {
+  .hero-card__content,
+  .hero-card--light .hero-card__content {
     padding: 32px 24px 12px;
+  }
+
+  .hero-card--light .hero-card__visual {
+    padding: 0 16px 16px;
+    justify-content: center;
+  }
+
+  .hero-card--light .hero-card__img {
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+  }
+
+  .history-media__img {
+    min-height: 280px;
+    height: auto;
+    object-fit: contain;
   }
 
   .hero-card__title {

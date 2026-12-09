@@ -230,6 +230,14 @@
   padding-block: 56px;
 }
 
+.mod-section--thermal-band {
+  width: 100%;
+  padding-block: 64px;
+  background-color: var(--color-surface);
+  border-top: none;
+  border-bottom: none;
+}
+
 .mod-center-intro {
   max-width: 820px;
   margin: 0 auto 48px;
