@@ -171,25 +171,26 @@
   </nav>
 
   <main id="main-content">
-    <!-- [서브페이지 제품 히어로 영역 - Figma 1:1 풀높이 제품 비주얼] -->
+    <!-- [서브페이지 제품 히어로 영역 - Figma 1:1 통이미지 구도 + 독립 클릭 다운로드 버튼] -->
     <section class="sub-hero" id="top" aria-labelledby="sub-hero-title">
-      <div class="container sub-hero__grid">
-        <div class="sub-hero__content">
-          <h1 class="sub-hero__title sub-hero__title--img" id="sub-hero-title"><img src="./assets/images/sub/title-sub-piamo.png" alt="PIAMO" class="sub-hero__title-img" /></h1>
-          <p class="sub-hero__subtitle">QUATTRO · CELLO</p>
-          <div class="sub-hero__downloads">
-            <button type="button" class="sub-dl-btn" data-modal-open="auth-modal">
-              <span class="sub-dl-btn__label" id="sub-dl-catalog">Catalog&#10;Download</span>
-              <svg class="sub-dl-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.25V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M3.25 13.25H12.75" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button type="button" class="sub-dl-btn" data-modal-open="auth-modal">
-              <span class="sub-dl-btn__label" id="sub-dl-ppt">PPT&#10;Download</span>
-              <svg class="sub-dl-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.25V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M3.25 13.25H12.75" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="sub-hero__visual">
-          <img src="./assets/images/sub/sub-piamo-hero.png" alt="PIAMO" class="sub-hero__img" />
+      <div class="container sub-hero__stage">
+        <h1 class="sr-only" id="sub-hero-title">PIAMO — QUATTRO · CELLO</h1>
+        <img
+          src="./assets/images/sub/hero-banner-sub-piamo.png"
+          alt="PIAMO — QUATTRO · CELLO"
+          class="sub-hero__banner-img"
+          width="1220"
+          height="521"
+        />
+        <div class="sub-hero__downloads">
+          <button type="button" class="sub-dl-btn" data-modal-open="auth-modal">
+            <span class="sub-dl-btn__label" id="sub-dl-catalog">Catalog&#10;Download</span>
+            <svg class="sub-dl-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.25V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M3.25 13.25H12.75" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="sub-dl-btn" data-modal-open="auth-modal">
+            <span class="sub-dl-btn__label" id="sub-dl-ppt">PPT&#10;Download</span>
+            <svg class="sub-dl-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.25V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M3.25 13.25H12.75" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
       </div>
     </section>

@@ -82,7 +82,7 @@
 }
 
 /* ==========================================================================
-   Sub-Page Hero Banner (1:1 Figma Full-Height Studio Band)
+   Sub-Page Hero Banner (1:1 Figma Unified Composition + Independent HTML Buttons)
    ========================================================================== */
 
 .sub-hero {
@@ -91,57 +91,26 @@
   overflow: hidden;
 }
 
-.sub-hero__grid {
-  max-width: 1240px;
-  display: grid;
-  grid-template-columns: 380px minmax(0, 1fr);
-  align-items: stretch;
-  min-height: 515px;
-  gap: 12px;
+.sub-hero__stage {
+  position: relative;
+  max-width: 1260px;
 }
 
-.sub-hero__content {
-  padding-block: 64px 56px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.sub-hero__title {
-  font-size: clamp(36px, 4.2vw, 56px);
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--color-red);
-  margin-bottom: 24px;
-}
-
-.sub-hero__title--img {
-  line-height: 0;
-  margin-bottom: 28px;
-}
-
-.sub-hero__title-img {
-  max-width: min(442px, 100%);
-  max-height: 118px;
-  width: auto;
+.sub-hero__banner-img {
+  width: 100%;
   height: auto;
+  aspect-ratio: 1220 / 521;
   display: block;
   object-fit: contain;
 }
 
-.sub-hero__subtitle {
-  font-size: 26px;
-  font-weight: 300;
-  line-height: 1.48;
-  letter-spacing: 0.01em;
-  color: #333333;
-  margin-bottom: 58px;
-}
-
 .sub-hero__downloads {
+  position: absolute;
+  left: 26px;
+  bottom: 11.5%;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 14px;
 }
@@ -820,30 +789,15 @@
 }
 
 @media (max-width: 1024px) {
-  .sub-hero__grid,
   .sub-features__grid,
   .sub-spec-grid {
     grid-template-columns: 1fr;
   }
 
-  .sub-hero__grid {
-    min-height: auto;
-  }
-
-  .sub-hero__content {
-    padding-block: 40px 16px;
-  }
-
-  .sub-hero__visual {
-    min-height: 0;
-    height: auto;
-    justify-content: center;
-  }
-
-  .sub-hero__img {
-    width: 100%;
-    height: auto;
-    object-position: center bottom;
+  .sub-hero__downloads {
+    position: static;
+    padding: 18px 0 28px;
+    justify-content: flex-start;
   }
 
   .sub-quick-nav__item {
@@ -859,43 +813,15 @@
     padding-block: 0;
   }
 
-  .sub-hero__grid {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding-top: 28px;
-    padding-bottom: 36px;
-  }
-
-  .sub-hero__content {
-    display: contents;
-  }
-
-  .sub-hero__title {
-    order: 1;
-    margin-bottom: 12px;
-  }
-
-  .sub-hero__subtitle {
-    order: 2;
-    font-size: 16px;
-    margin-bottom: 20px;
-  }
-
-  .sub-hero__visual {
-    order: 3;
-    min-height: 0;
-    margin-bottom: 24px;
-    justify-content: center;
-  }
-
-  .sub-hero__img {
-    max-height: 360px;
-    object-position: center bottom;
+  .sub-hero__stage {
+    padding-top: 12px;
+    padding-bottom: 24px;
   }
 
   .sub-hero__downloads {
-    order: 4;
+    position: static;
+    padding: 0;
+    margin-top: 16px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
