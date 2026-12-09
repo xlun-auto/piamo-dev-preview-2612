@@ -291,10 +291,14 @@
 
 .mod-section--thermal-band {
   width: 100%;
-  padding-block: 56px;
+  padding-block: 12px;
   background-color: #f3f5f7;
   border-top: none;
   border-bottom: none;
+}
+
+.mod-section--thermal-band .mod-full-visual img {
+  border-radius: 0;
 }
 
 /* Figma 1px Container Divider Line between adjacent white clinical blocks */
