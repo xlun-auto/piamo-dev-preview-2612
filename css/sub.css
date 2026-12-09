@@ -139,30 +139,41 @@
 .sub-hero__downloads {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
 }
 
 .sub-dl-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-width: 152px;
-  height: 46px;
-  padding: 0 22px;
+  justify-content: center;
+  gap: 12px;
+  min-width: 158px;
+  height: 44px;
+  padding: 0 24px;
   border-radius: 999px;
-  background-color: var(--color-red-dark);
-  border: 1.5px solid var(--color-red-dark);
+  background-color: #b8111b;
+  border: 1.5px solid #b8111b;
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.sub-dl-btn__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .sub-dl-btn:hover {
   background-color: #ffffff;
-  color: var(--color-red);
-  border-color: var(--color-red);
+  color: #b8111b;
+  border-color: #b8111b;
 }
 
 .sub-hero__visual {
@@ -695,6 +706,7 @@
   }
 
   .sub-hero__visual {
+    min-height: 0;
     height: auto;
     justify-content: center;
   }
@@ -702,6 +714,7 @@
   .sub-hero__img {
     width: 100%;
     height: auto;
+    object-position: center bottom;
   }
 
   .sub-quick-nav__item {
@@ -716,6 +729,58 @@
     padding-block: 0;
   }
 
+  .sub-hero__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+
+  .sub-hero__content {
+    display: contents;
+  }
+
+  .sub-hero__title {
+    order: 1;
+    margin-bottom: 12px;
+  }
+
+  .sub-hero__subtitle {
+    order: 2;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .sub-hero__visual {
+    order: 3;
+    min-height: 0;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+
+  .sub-hero__img {
+    max-height: 360px;
+    object-position: center bottom;
+  }
+
+  .sub-hero__downloads {
+    order: 4;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .sub-hero__downloads .sub-dl-btn {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+
   .sub-features,
   .sub-spec-section,
   .sub-video-section {
@@ -724,10 +789,6 @@
 
   .sub-quick-nav {
     display: none;
-  }
-
-  .sub-dl-btn {
-    width: 100%;
   }
 
   .sub-ba-section {
