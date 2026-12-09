@@ -1600,7 +1600,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     10. Sub-Page Floating Chapter Nav Scroll-Spy
+     10. Sub-Page Floating Chapter Nav Scroll-Spy & Smooth Target Click
      -------------------------------------------------------------------------- */
   function initSubQuickNav() {
     const navItems = Array.from(document.querySelectorAll(".sub-quick-nav__item"));
@@ -1616,18 +1616,42 @@
 
     if (!pairs.length) return;
 
+    const getDocTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+
     const updateActive = () => {
-      const scrollY = window.scrollY + 220;
-      let activePair = pairs[0];
-      for (const p of pairs) {
-        if (p.target.offsetTop <= scrollY) {
+      const sorted = [...pairs].sort((a, b) => getDocTop(a.target) - getDocTop(b.target));
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        const last = sorted[sorted.length - 1];
+        navItems.forEach((el) => el.classList.toggle("is-active", el === last.item));
+        return;
+      }
+
+      const scrollY = window.scrollY + 240;
+      let activePair = sorted[0];
+      for (const p of sorted) {
+        if (getDocTop(p.target) <= scrollY) {
           activePair = p;
         }
       }
       navItems.forEach((el) => el.classList.toggle("is-active", el === activePair.item));
     };
 
+    pairs.forEach(({ item, target }) => {
+      item.addEventListener("click", (e) => {
+        e.preventDefault();
+        const header = document.querySelector(".site-header");
+        const headerOffset = header ? header.offsetHeight : 100;
+        const targetY =
+          target.id === "top" ? 0 : Math.max(0, getDocTop(target) - headerOffset - 12);
+        navItems.forEach((el) => el.classList.toggle("is-active", el === item));
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      });
+    });
+
     window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
     updateActive();
   }
 
