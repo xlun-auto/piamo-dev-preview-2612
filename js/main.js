@@ -225,8 +225,8 @@
       subBaTitle: "Before<br />&amp; After",
       subBrochureLabel: "Visual Specification Sheet (Original Brochure)",
       subEyebrow: "PIAMO LIFTING MEDICAL SYSTEM",
-      subDlCatalog: "Catalog Download",
-      subDlPpt: "PPT Download",
+      subDlCatalog: "Catalog\nDownload",
+      subDlPpt: "PPT\nDownload",
       subFeaturesHeading: "Key Clinical Technologies",
       subSpecHeading: "Clinical Application & Specifications",
       subSpecRows: [
@@ -434,8 +434,8 @@
       subBaTitle: "임상 전후 사진<br />Before &amp; After",
       subBrochureLabel: "제품 상세 시각 브로슈어 (원본 시안 사양서)",
       subEyebrow: "피아모 리프팅 메디컬 시스템",
-      subDlCatalog: "카탈로그 다운로드",
-      subDlPpt: "PPT 다운로드",
+      subDlCatalog: "카탈로그\n다운로드",
+      subDlPpt: "PPT\n다운로드",
       subFeaturesHeading: "핵심 임상 기술 및 특징",
       subSpecHeading: "임상 적용 부위 및 주요 사양",
       subSpecRows: [
