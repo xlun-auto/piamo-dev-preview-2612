@@ -414,18 +414,17 @@
             class="spot-media__img"
             loading="lazy"
           />
-          <!-- [3D 영상 슬롯] ./assets/videos/piamo-spot-3d.mp4 배치 시 이미지 위에 자동 표시 -->
+          <!-- [3D 영상 슬롯] ./assets/videos/piamo-spot-3d.mp4 배치 후 data-video-src 활성화 시 이미지 위에 자동 표시 -->
           <video
             class="spot-media__video"
             id="spot-3d-video"
+            data-video-src="./assets/videos/piamo-spot-3d.mp4"
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             aria-label="PIAMO LIFTING 3D Treatment Areas Video"
-          >
-            <source src="./assets/videos/piamo-spot-3d.mp4" type="video/mp4" />
-          </video>
+          ></video>
         </div>
 
         <div class="spot-content">
@@ -793,7 +792,7 @@
               <input type="checkbox" id="privacy-agree" name="privacy_agreed" required />
               <span>
                 I agree to the Privacy Policy.
-                <a href="#privacy-policy" class="privacy-link" data-policy-link="privacy">Learn more</a>
+                <a href="#contact" class="privacy-link" data-policy-link="privacy" role="button">Learn more</a>
               </span>
             </label>
 

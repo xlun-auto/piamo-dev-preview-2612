@@ -24,5 +24,6 @@ desktop.ini
 
 # Dependencies & temporary files
 node_modules/
+.netlify/
 tmp/
 temp/

@@ -123,7 +123,7 @@
       },
       inquiryTypes: ["Demo Request", "Product Questions", "A/S Application"],
       privacyLabel:
-        'I agree to the Privacy Policy. <a href="#privacy-policy" class="privacy-link" data-policy-link="privacy">Learn more</a>',
+        'I agree to the Privacy Policy. <a href="#contact" class="privacy-link" data-policy-link="privacy" role="button">Learn more</a>',
       inquiryBtn: "Inquiry",
       companyTabs: ["Greeting", "Exhibition & Conference", "Before & After", "Clinic", "IR"],
       greetingEyebrow: "PIAMO LIFTING Greeting",
@@ -339,7 +339,7 @@
       },
       inquiryTypes: ["데모 신청", "제품 문의", "A/S 신청"],
       privacyLabel:
-        '개인정보처리방침에 동의합니다. <a href="#privacy-policy" class="privacy-link" data-policy-link="privacy">자세히 보기</a>',
+        '개인정보처리방침에 동의합니다. <a href="#contact" class="privacy-link" data-policy-link="privacy" role="button">자세히 보기</a>',
       inquiryBtn: "문의 접수",
       companyTabs: ["인사말", "전시회 & 학회", "전후 사진", "클리닉", "IR"],
       greetingEyebrow: "피아모 리프팅 인사말",
