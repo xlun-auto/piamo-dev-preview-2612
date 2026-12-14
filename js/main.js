@@ -1149,7 +1149,39 @@
     };
 
     openBtn.addEventListener("click", toggleDrawer);
-    closeTriggers.forEach((el) => el.addEventListener("click", closeDrawer));
+    closeTriggers.forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const href = el.tagName === "A" ? el.getAttribute("href") || "" : "";
+        const isSectionLink =
+          href.startsWith("#") &&
+          href.length > 1 &&
+          href !== "#wip" &&
+          !el.hasAttribute("data-wip-trigger");
+
+        if (isSectionLink) {
+          const targetEl = document.querySelector(href);
+          if (targetEl) {
+            e.preventDefault();
+            closeDrawer();
+            // Immediately release scroll lock so smooth anchor scroll executes cleanly
+            document.documentElement.classList.remove("is-locked");
+            document.body.classList.remove("is-locked");
+            document.documentElement.style.removeProperty("--scrollbar-comp");
+            const headerH = header ? header.offsetHeight : 100;
+            const targetY =
+              targetEl.id === "top"
+                ? 0
+                : Math.max(
+                    0,
+                    targetEl.getBoundingClientRect().top + window.scrollY - headerH
+                  );
+            window.scrollTo({ top: targetY, behavior: "smooth" });
+            return;
+          }
+        }
+        closeDrawer();
+      });
+    });
 
     // Single-open 1-depth accordion interaction
     accItems.forEach((item) => {
