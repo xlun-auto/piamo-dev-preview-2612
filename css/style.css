@@ -1069,10 +1069,11 @@ body.is-locked {
   background-color: var(--color-red-dark);
   border: 1.5px solid var(--color-red-dark);
   color: #ffffff;
-  font-size: clamp(11px, 1vw, 13.5px);
-  font-weight: 600;
+  font-size: clamp(12px, 3.7cqw, 17px);
+  font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1;
+  white-space: nowrap;
   transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
