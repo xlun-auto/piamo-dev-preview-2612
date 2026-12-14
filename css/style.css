@@ -1124,7 +1124,7 @@ body.is-locked {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background-color: var(--color-surface);
+  background-color: #ffffff;
 }
 
 .spot-media__img {
