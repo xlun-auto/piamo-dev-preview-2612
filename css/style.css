@@ -736,7 +736,8 @@ body.is-locked {
   cursor: default;
 }
 
-.hero-slide.is-active[data-slide-href] {
+.hero-slide.is-active[data-slide-href],
+.hero-slide.is-active[data-wip-banner] {
   cursor: pointer;
 }
 
@@ -974,7 +975,7 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   Product Section (3 columns x 10 cards, 384x250 exact ratio)
+   Product Section (3 columns x 12 cards, 384x250 exact ratio)
    ========================================================================== */
 
 .product-section {
@@ -994,7 +995,45 @@ body.is-locked {
   border-radius: 0;
   overflow: hidden;
   background-color: var(--color-surface);
+  container-type: inline-size;
+  cursor: pointer;
   transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.product-card__type-badge {
+  position: absolute;
+  left: 58.59%;
+  top: 12.4%;
+  width: 38.02%;
+  height: 15.6%;
+  border: clamp(2px, 0.78cqw, 3px) solid #b1141d;
+  border-radius: 999px;
+  background-color: rgba(243, 245, 247, 0.78);
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 0.4cqw;
+  color: #111111;
+  font-family: "Inter", "Pretendard Variable", "Pretendard", sans-serif;
+  font-size: 5.1cqw;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+  align-items: center;
+}
+
+.product-card__type-prefix {
+  font-size: 3.9cqw;
+  font-weight: 800;
+  margin-right: 0.3cqw;
+}
+
+.product-card__type-num {
+  font-size: 5.2cqw;
+  font-weight: 900;
 }
 
 .product-card:hover {
@@ -1170,7 +1209,9 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   CEO's History (Left full-height building + Right tabs & timeline, seamless edges)
+   CEO's History (Left full-height building + Right tabs & timeline, Figma 1:1)
+   - Figma: 1440px grid, building 749x716 (0..749) with soft pure-white right fade,
+     content column starts at x=630 over the faded pure-white right zone
    ========================================================================== */
 
 .history-section {
@@ -1179,32 +1220,39 @@ body.is-locked {
 }
 
 .history-grid {
+  position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  min-height: 705px;
+  min-height: 716px;
   display: grid;
-  grid-template-columns: 560px minmax(0, 1fr);
+  grid-template-columns: minmax(420px, 630px) minmax(0, 1fr);
   align-items: stretch;
 }
 
 .history-media {
+  position: relative;
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: flex-start;
-  overflow: hidden;
+  align-items: stretch;
+  overflow: visible;
+  z-index: 1;
 }
 
 .history-media__img {
-  width: 100%;
-  height: auto;
+  width: 118.9%;
+  max-width: none;
+  height: 100%;
+  min-height: 716px;
   display: block;
-  object-fit: contain;
-  object-position: center top;
+  object-fit: cover;
+  object-position: left center;
 }
 
 .history-content {
-  padding: 48px 110px 48px 64px;
+  position: relative;
+  z-index: 2;
+  padding: 64px clamp(32px, 8.33vw, 120px) 64px 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2002,6 +2050,98 @@ body.is-locked {
 }
 
 /* ==========================================================================
+   Work-In-Progress Notice Modal (Temporary Launch Main-Only Mode)
+   ========================================================================== */
+
+.wip-modal-backdrop {
+  z-index: 2200;
+  background-color: rgba(14, 16, 19, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.wip-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 392px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 36px 28px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(14, 16, 19, 0.22);
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wip-modal-backdrop.is-open .wip-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.wip-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  color: #6b7280;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wip-modal-close:hover {
+  background-color: #f3f5f7;
+  color: #111111;
+}
+
+.wip-modal-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background-color: rgba(215, 12, 24, 0.08);
+  color: var(--color-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wip-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin-bottom: 10px;
+}
+
+.wip-modal-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #555b66;
+  margin-bottom: 24px;
+  word-break: keep-all;
+}
+
+.wip-modal-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.wip-modal-btn:hover {
+  background-color: var(--color-red);
+}
+
+/* ==========================================================================
    Responsive Breakpoints: Tablet (<= 1024px) & Mobile (<= 767px)
    ========================================================================== */
 
@@ -2048,6 +2188,19 @@ body.is-locked {
 
   .history-grid {
     min-height: auto;
+  }
+
+  .history-media {
+    overflow: hidden;
+  }
+
+  .history-media__img {
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+    height: auto;
+    object-fit: cover;
+    object-position: left center;
   }
 
   .history-content {
@@ -2160,9 +2313,12 @@ body.is-locked {
   }
 
   .history-media__img {
-    min-height: 280px;
+    width: 122%;
+    max-width: none;
+    min-height: 260px;
     height: auto;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: left center;
   }
 
   .hero-card__title {
@@ -2184,16 +2340,17 @@ body.is-locked {
   }
 
   .hero-arrow {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.88);
   }
 
   .hero-arrow--prev {
-    left: 10px;
+    left: 4px;
   }
 
   .hero-arrow--next {
-    right: 10px;
+    right: 4px;
   }
 
   .intro-section {

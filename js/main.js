@@ -33,40 +33,39 @@
           subtitle: 'ADVANCED <span class="text-red">LIFTING</span> TECHNOLOGY',
         },
         {
-          title: "PIAMO<br />LIFTING",
-          subtitle: 'ADVANCED <span class="text-red">LIFTING</span> TECHNOLOGY',
+          title: "SINBITA<br />CX 4.4",
+          subtitle: "FACE AND BODY MUSCLE LIFTING",
         },
         {
           title: "SINBITA<br />CX 4.4",
-          subtitle: "FNB_Whole body",
-        },
-        {
-          title: "SINBITA<br />TX 4.4",
-          subtitle: "FNB_Face &amp; Body",
+          subtitle: "FACE AND BODY MUSCLE LIFTING",
         },
       ],
+      wipTitle: "페이지 작업 중입니다.",
+      wipDesc: "This page is currently under preparation.<br />빠른 시일 내에 찾아뵙겠습니다.",
+      wipConfirm: "확인",
       drawerAuthBtn: "Doctor License / Buyer Verification",
       verifiedDoctor: "Verified Doctor",
       verifiedBuyer: "Verified Buyer",
       introTitle:
         'Made with the patents and technologies of<br /><span class="text-red">PIAMO LIFTING</span>',
       introDesc:
-        'While machine performance can be difficult to fully demonstrate, we believe clear information<br class="pc-br" />about treatment methods empowers consumers to make informed decisions.<br class="pc-br" />RF is a proven technology, continuously advancing in precision, safety, and effectiveness.',
+        'While machine performance can be difficult to fully demonstrate, we believe clear information <br class="pc-br" />about treatment methods empowers consumers to make informed decisions. <br class="pc-br" />RF is a proven technology, continuously advancing in precision, safety, and effectiveness.',
       noticeTitle: "Notice",
       noticeText:
         "This website is intended for international export only. Please note that automatic Korean translation by web browsers may not accurately reflect the original content. Please do not refer to this Korean-translated information.",
       productHeading: "Product",
       spotHeading: 'Spot of <span class="text-red">PIAMO LIFTING</span>',
       spotDesc:
-        'There are many limitations in expressing the effectiveness of<br class="pc-br" />machine performance both domestically and internationally.<br class="pc-br" />However, we firmly believe that if the treatment method is clearly explained,<br class="pc-br" />consumers will be able to make a decision on their own.<br class="pc-br" />RF is a long-established and proven technology.',
+        'There are many limitations in expressing the effectiveness of <br class="pc-br" />machine performance both domestically and internationally. <br class="pc-br" />However, we firmly believe that if the treatment method is clearly explained, <br class="pc-br" />consumers will be able to make a decision on their own. <br class="pc-br" />RF is a long-established and proven technology.',
       viewMorePlus: "view more +",
       techHeading: 'Technology of<br /><span class="text-red">PIAMO LIFTING</span>',
       techDesc:
-        'There are many limitations in expressing the effectiveness of<br class="pc-br" />machine performance both domestically and internationally.<br class="pc-br" />RF is a long-established and proven technology.',
+        'There are many limitations in expressing the effectiveness of <br class="pc-br" />machine performance both domestically and internationally. <br class="pc-br" />RF is a long-established and proven technology.',
       historyEyebrow: "Mr. Won-hee Park",
       historyHeading: '<span class="text-red">PIAMO LIFTING</span><br />CEO\'s History',
       historyIntro:
-        'Mr. Won-hee Park is the Chief Executive Officer (CEO) for PIAMO LIFTING Co.,Ltd.<br class="pc-br" />Mr. Won-hee Park is an industry veteran with more than 35 years\' experience in the research,<br class="pc-br" />development and production of medical devices.',
+        'Mr. Won-hee Park is the Chief Executive Officer (CEO) for PIAMO LIFTING Co.,Ltd. <br class="pc-br" />Mr. Won-hee Park is an industry veteran with more than 35 years\' experience in the research, <br class="pc-br" />development and production of medical devices.',
       historyTab1: "2011-present",
       historyItems1: [
         ["2023.12 - to date", "Registered as director of Gyeongbuk Sports Association"],
@@ -249,18 +248,17 @@
           subtitle: '첨단 <span class="text-red">리프팅</span> 테크놀로지',
         },
         {
-          title: "PIAMO<br />LIFTING",
-          subtitle: '첨단 <span class="text-red">리프팅</span> 테크놀로지',
+          title: "SINBITA<br />CX 4.4",
+          subtitle: '페이스 &amp; <span class="text-red">바디 머슬 리프팅</span>',
         },
         {
           title: "SINBITA<br />CX 4.4",
-          subtitle: '신제품 <span class="text-red">바디 컨투어링</span> 시스템',
-        },
-        {
-          title: "SINBITA<br />TX 4.4",
-          subtitle: '안면 · <span class="text-red">바디 통합 컨투어링</span>',
+          subtitle: '페이스 &amp; <span class="text-red">바디 머슬 리프팅</span>',
         },
       ],
+      wipTitle: "페이지 작업 중입니다.",
+      wipDesc: "보다 나은 서비스를 위해 페이지를 준비하고 있습니다.<br />빠른 시일 내에 찾아뵙겠습니다.",
+      wipConfirm: "확인",
       drawerAuthBtn: "의사면허 / 바이어 인증",
       verifiedDoctor: "의료인 인증 완료",
       verifiedBuyer: "바이어 인증 완료",
@@ -934,6 +932,11 @@
       if (inp) inp.placeholder = dict.modalPlaceholders[id];
     });
 
+    // WIP Notice Modal
+    setText("#wip-modal-title", dict.wipTitle);
+    setHtml("#wip-modal-desc", dict.wipDesc);
+    setText("#wip-modal-confirm", dict.wipConfirm);
+
     // Generic bilingual data attributes (all sub-page Figma modules)
     document.querySelectorAll("[data-i18n-en][data-i18n-ko]").forEach((el) => {
       const val = normalized === "ko" ? el.getAttribute("data-i18n-ko") : el.getAttribute("data-i18n-en");
@@ -953,6 +956,10 @@
       el.dataset.policyBound = "1";
       el.addEventListener("click", (e) => {
         e.preventDefault();
+        if (window.PiamoWip && typeof window.PiamoWip.open === "function") {
+          window.PiamoWip.open(el);
+          return;
+        }
         window.alert(t().msgPolicyAlert);
       });
     });
@@ -1125,9 +1132,11 @@
       unlockTimer = window.setTimeout(() => {
         if (isDrawerWantedOpen) return;
         if (header) header.classList.remove("is-drawer-open");
-        document.documentElement.classList.remove("is-locked");
-        document.body.classList.remove("is-locked");
-        document.documentElement.style.removeProperty("--scrollbar-comp");
+        if (!document.querySelector(".modal-backdrop.is-open")) {
+          document.documentElement.classList.remove("is-locked");
+          document.body.classList.remove("is-locked");
+          document.documentElement.style.removeProperty("--scrollbar-comp");
+        }
       }, 1050);
     };
 
@@ -1264,11 +1273,27 @@
       }, AUTO_DELAY);
     };
 
+    let animFallbackTimer = null;
+    const armAnimFallback = () => {
+      if (animFallbackTimer) window.clearTimeout(animFallbackTimer);
+      animFallbackTimer = window.setTimeout(() => {
+        isAnimating = false;
+        if (trackIndex >= prependCount + count) {
+          trackIndex -= count;
+          positionTrack(trackIndex, true);
+        } else if (trackIndex < prependCount) {
+          trackIndex += count;
+          positionTrack(trackIndex, true);
+        }
+      }, 1450);
+    };
+
     const moveBy = (delta) => {
       if (isAnimating) return;
       isAnimating = true;
       trackIndex += delta;
       positionTrack(trackIndex, false);
+      armAnimFallback();
     };
 
     const goToReal = (realIdx) => {
@@ -1278,11 +1303,16 @@
       isAnimating = true;
       trackIndex = targetTrackIdx;
       positionTrack(trackIndex, false);
+      armAnimFallback();
       startAuto();
     };
 
     track.addEventListener("transitionend", (e) => {
       if (e.target !== track || e.propertyName !== "transform") return;
+      if (animFallbackTimer) {
+        window.clearTimeout(animFallbackTimer);
+        animFallbackTimer = null;
+      }
       isAnimating = false;
       // Seamless silent loop snap when reaching cloned edges
       if (trackIndex >= prependCount + count) {
@@ -1294,10 +1324,18 @@
       }
     });
 
-    // Clicking adjacent peeking slide glides it into center; clicking active product slide navigates to its product page
+    // Clicking adjacent peeking slide glides it into center; clicking active slide opens WIP notice (or sub-page when linked)
     allSlides.forEach((slide, i) => {
       slide.addEventListener("click", () => {
         if (i === trackIndex) {
+          if (
+            slide.hasAttribute("data-wip-banner") &&
+            window.PiamoWip &&
+            typeof window.PiamoWip.open === "function"
+          ) {
+            window.PiamoWip.open(slide);
+            return;
+          }
           const href = slide.getAttribute("data-slide-href");
           if (href) {
             window.location.href = href;
@@ -1435,6 +1473,10 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (window.PiamoWip && typeof window.PiamoWip.open === "function") {
+        window.PiamoWip.open(form);
+        return;
+      }
       const dict = t();
       const firstName = form.first_name.value.trim();
       const lastName = form.last_name.value.trim();
@@ -1805,7 +1847,73 @@
     );
   }
 
+  /* --------------------------------------------------------------------------
+     12. Work-In-Progress Notice Modal (Temporary Launch Main-Only Mode)
+     -------------------------------------------------------------------------- */
+  function initWipModal() {
+    const modal = document.getElementById("wip-modal");
+    if (!modal) return;
+
+    const closeTriggers = modal.querySelectorAll("[data-wip-close]");
+    const confirmBtn = document.getElementById("wip-modal-confirm");
+    let lastTriggerEl = null;
+
+    const openWip = (triggerEl) => {
+      const menuBtn = document.getElementById("menu-open-btn");
+      if (triggerEl && triggerEl.closest && triggerEl.closest("#site-drawer") && menuBtn) {
+        lastTriggerEl = menuBtn;
+      } else {
+        lastTriggerEl = document.activeElement;
+      }
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.documentElement.classList.add("is-locked");
+      document.body.classList.add("is-locked");
+      if (confirmBtn) {
+        window.requestAnimationFrame(() => confirmBtn.focus());
+      }
+    };
+
+    const closeWip = () => {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      const drawerOpen = document.getElementById("site-drawer")?.classList.contains("is-open");
+      if (!drawerOpen) {
+        document.documentElement.classList.remove("is-locked");
+        document.body.classList.remove("is-locked");
+        document.documentElement.style.removeProperty("--scrollbar-comp");
+      }
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
+      }
+    };
+
+    document.querySelectorAll("[data-wip-trigger]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openWip(el);
+      });
+    });
+
+    closeTriggers.forEach((btn) => btn.addEventListener("click", closeWip));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeWip();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeWip();
+      }
+    });
+
+    window.PiamoWip = {
+      open: openWip,
+      close: closeWip,
+    };
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initWipModal();
     initHeader();
     initDrawer();
     initHeroCarousel();
