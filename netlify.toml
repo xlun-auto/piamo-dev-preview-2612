@@ -1,5 +1,27 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   publish = "."
+
+# Custom domain canonical redirects (HTTP & www -> https://piamolifting.co.kr)
+# Default preview URL (piamo-lifting-preview.netlify.app) remains accessible as-is.
+[[redirects]]
+  from = "http://piamolifting.co.kr/*"
+  to = "https://piamolifting.co.kr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.piamolifting.co.kr/*"
+  to = "https://piamolifting.co.kr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.piamolifting.co.kr/*"
+  to = "https://piamolifting.co.kr/:splat"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/*"
