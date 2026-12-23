@@ -237,6 +237,15 @@ body.is-locked {
   color: #ffffff;
 }
 
+.lang-pill.is-lang-locked {
+  cursor: default;
+}
+
+.lang-pill.is-lang-locked:hover {
+  background-color: #ffffff;
+  color: #111111;
+}
+
 /* Single-Button 3-Phase Choreographed Morphing Hamburger -> X Icon (1.5px bars)
    - No circular gray background (pure minimalist lines)
    - Phase 1 (0ms): mid bar dissolves, black top/bot bars meet at center & cross into black X
@@ -663,6 +672,10 @@ body.is-locked {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.drawer-util-row--single {
+  grid-template-columns: 1fr;
 }
 
 .drawer-util-btn {

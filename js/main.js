@@ -10,6 +10,8 @@
   "use strict";
 
   const STORAGE_LANG_KEY = "piamo_lang";
+  // 추후 한글(KOR) 버전 오픈 시 true 로 변경하면 헤더/드로어 한·영 전환이 즉시 복구됩니다.
+  const ENABLE_KO_LANGUAGE = false;
 
   const state = {
     lang: "en",
@@ -41,9 +43,9 @@
           subtitle: "FACE AND BODY MUSCLE LIFTING",
         },
       ],
-      wipTitle: "페이지 작업 중입니다.",
-      wipDesc: "This page is currently under preparation.<br />빠른 시일 내에 찾아뵙겠습니다.",
-      wipConfirm: "확인",
+      wipTitle: "Page Under Preparation",
+      wipDesc: "This page is currently under preparation.<br />We will be back with you soon.",
+      wipConfirm: "OK",
       drawerAuthBtn: "Doctor License / Buyer Verification",
       verifiedDoctor: "Verified Doctor",
       verifiedBuyer: "Verified Buyer",
@@ -699,7 +701,7 @@
      Apply Language to Entire Page (Main + Sub-Pages)
      -------------------------------------------------------------------------- */
   function applyLanguage(lang) {
-    const normalized = lang === "ko" ? "ko" : "en";
+    const normalized = ENABLE_KO_LANGUAGE && lang === "ko" ? "ko" : "en";
     state.lang = normalized;
     document.documentElement.lang = normalized;
     try {
@@ -716,9 +718,25 @@
     const langLabel = document.getElementById("lang-toggle-label");
     if (langBtn) {
       langBtn.setAttribute("data-lang", normalized);
-      langBtn.setAttribute("aria-label", dict.langBtnAria);
+      langBtn.setAttribute(
+        "aria-label",
+        ENABLE_KO_LANGUAGE ? dict.langBtnAria : "English"
+      );
+      langBtn.setAttribute("aria-disabled", String(!ENABLE_KO_LANGUAGE));
+      langBtn.classList.toggle("is-lang-locked", !ENABLE_KO_LANGUAGE);
     }
-    if (langLabel) langLabel.textContent = dict.langBtnLabel;
+    if (langLabel) {
+      langLabel.textContent = ENABLE_KO_LANGUAGE ? dict.langBtnLabel : "ENG";
+    }
+
+    // Drawer Language Toggle (auto-hidden when Korean is disabled; auto-restored when enabled)
+    document.querySelectorAll("[data-drawer-lang-toggle]").forEach((btn) => {
+      btn.hidden = !ENABLE_KO_LANGUAGE;
+      const row = btn.closest(".drawer-util-row");
+      if (row) {
+        row.classList.toggle("drawer-util-row--single", !ENABLE_KO_LANGUAGE);
+      }
+    });
 
     // Drawer Navigation Links & Auth Button
     document.querySelectorAll(".drawer-nav-link").forEach((link) => {
@@ -980,23 +998,30 @@
 
     const langBtn = document.getElementById("lang-toggle-btn");
     if (langBtn) {
-      langBtn.addEventListener("click", () => {
+      langBtn.addEventListener("click", (e) => {
+        if (!ENABLE_KO_LANGUAGE) {
+          e.preventDefault();
+          return;
+        }
         applyLanguage(state.lang === "en" ? "ko" : "en");
       });
     }
 
     let savedLang = "en";
-    try {
-      const stored = window.localStorage.getItem(STORAGE_LANG_KEY);
-      if (stored === "ko" || stored === "en") savedLang = stored;
-    } catch (_) {
-      // Ignore
+    if (ENABLE_KO_LANGUAGE) {
+      try {
+        const stored = window.localStorage.getItem(STORAGE_LANG_KEY);
+        if (stored === "ko" || stored === "en") savedLang = stored;
+      } catch (_) {
+        // Ignore
+      }
     }
     applyLanguage(savedLang);
 
     window.PiamoI18n = {
       setLanguage: applyLanguage,
       getLanguage: () => state.lang,
+      isKoreanEnabled: () => ENABLE_KO_LANGUAGE,
     };
   }
 
@@ -1201,7 +1226,11 @@
     });
 
     if (drawerLangBtn) {
-      drawerLangBtn.addEventListener("click", () => {
+      drawerLangBtn.addEventListener("click", (e) => {
+        if (!ENABLE_KO_LANGUAGE) {
+          e.preventDefault();
+          return;
+        }
         applyLanguage(state.lang === "en" ? "ko" : "en");
       });
     }

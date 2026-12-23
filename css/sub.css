@@ -25,6 +25,11 @@
   background-color: #111111;
 }
 
+.site-header .lang-pill.is-lang-locked:hover {
+  background-color: transparent;
+  color: #111111;
+}
+
 /* Clean Under-Preparation Notice for Temporary Pages (PIAMO PICA / PIAMO FORTE) */
 .sub-wip-section {
   min-height: 54vh;
