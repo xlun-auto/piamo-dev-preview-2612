@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>PIAMO LIFTING CO.,LTD. | 공식 홈페이지 준비 중입니다</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+
+  <style>
+    :root {
+      --piamo-red: #d70c18;
+      --piamo-dark: #16181d;
+      --piamo-body: #4a505c;
+      --piamo-muted: #828996;
+      --piamo-border: rgba(22, 24, 29, 0.08);
+      --piamo-bg-top: #f7f8fa;
+      --piamo-bg-bot: #eef1f5;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Inter", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--piamo-dark);
+      background:
+        radial-gradient(circle at 14% 16%, rgba(215, 12, 24, 0.035), transparent 44%),
+        radial-gradient(circle at 86% 84%, rgba(22, 24, 29, 0.05), transparent 46%),
+        linear-gradient(160deg, var(--piamo-bg-top) 0%, #ffffff 50%, var(--piamo-bg-bot) 100%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Brand Bar */
+    .notice-header {
+      width: 100%;
+      padding: 32px clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .brand-logo {
+      height: clamp(18px, 2.1vw, 22px);
+      width: auto;
+      display: block;
+    }
+
+    /* Main Centered Card */
+    .notice-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px clamp(16px, 4vw, 40px) 48px;
+    }
+
+    .notice-card {
+      width: 100%;
+      max-width: 640px;
+      background-color: #ffffff;
+      border: 1px solid var(--piamo-border);
+      border-radius: 16px;
+      box-shadow:
+        0 20px 56px rgba(22, 24, 29, 0.07),
+        0 2px 6px rgba(22, 24, 29, 0.025);
+      overflow: hidden;
+    }
+
+    /* Slim Signature Accent Bar */
+    .notice-card__topbar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--piamo-red) 0%, var(--piamo-red) 28%, var(--piamo-dark) 28%, var(--piamo-dark) 100%);
+    }
+
+    .notice-card__body {
+      padding: clamp(56px, 8vw, 88px) clamp(24px, 6vw, 64px);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--piamo-red);
+      margin-bottom: 20px;
+    }
+
+    .title-ko {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+      color: var(--piamo-dark);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    .divider {
+      width: 36px;
+      height: 2px;
+      background-color: var(--piamo-red);
+      margin: 28px auto;
+    }
+
+    .desc-ko {
+      font-size: clamp(15px, 1.6vw, 17px);
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: var(--piamo-body);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    .desc-en {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      color: var(--piamo-muted);
+      text-wrap: balance;
+    }
+
+    /* Footer */
+    .notice-footer {
+      width: 100%;
+      padding: 20px clamp(16px, 4vw, 40px) 28px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--piamo-muted);
+    }
+
+    @media (max-width: 640px) {
+      .notice-header {
+        padding: 22px 20px 12px;
+      }
+
+      .notice-card {
+        border-radius: 14px;
+      }
+
+      .divider {
+        margin: 24px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notice-header">
+    <img
+      src="./assets/images/logo-piamo.png"
+      alt="PIAMO LIFTING CO.,LTD."
+      class="brand-logo"
+      width="368"
+      height="24"
+    />
+  </header>
+
+  <main class="notice-main">
+    <section class="notice-card" aria-labelledby="coming-soon-title">
+      <div class="notice-card__topbar" aria-hidden="true"></div>
+
+      <div class="notice-card__body">
+        <p class="eyebrow">COMING SOON</p>
+        <h1 class="title-ko" id="coming-soon-title">공식 홈페이지 준비 중입니다</h1>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="desc-ko">보다 나은 모습으로 곧 찾아뵙겠습니다.</p>
+        <p class="desc-en">Our official website is launching soon.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="notice-footer">
+    &copy; PIAMO LIFTING CO.,LTD. All Rights Reserved.
+  </footer>
+</body>
+</html>
