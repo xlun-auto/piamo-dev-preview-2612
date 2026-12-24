@@ -2187,10 +2187,10 @@ body.is-locked {
 .wip-modal-dialog {
   position: relative;
   width: 100%;
-  max-width: 392px;
+  max-width: 440px;
   background-color: #ffffff;
   border-radius: 16px;
-  padding: 36px 28px 28px;
+  padding: 36px 30px 28px;
   text-align: center;
   box-shadow: 0 24px 60px rgba(14, 16, 19, 0.22);
   transform: translateY(10px) scale(0.97);
@@ -2244,10 +2244,22 @@ body.is-locked {
 
 .wip-modal-desc {
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.7;
   color: #555b66;
   margin-bottom: 24px;
   word-break: keep-all;
+}
+
+.wip-modal-email {
+  color: var(--color-red);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.wip-modal-email:hover {
+  color: var(--color-red-dark);
 }
 
 .wip-modal-btn {
