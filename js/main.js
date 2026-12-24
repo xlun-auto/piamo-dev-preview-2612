@@ -45,9 +45,9 @@
           subtitle: "FACE AND BODY MUSCLE LIFTING",
         },
       ],
-      wipTitle: "Website Upgrade in Progress",
+      wipTitle: "Scheduled Website Upgrade",
       wipDesc:
-        'We are currently upgrading our website to serve you better.<br />For any inquiries, please contact us at <a href="mailto:des@piamolifting.co.kr" class="wip-modal-email">des@piamolifting.co.kr</a>, and we will respond promptly.',
+        'Our website is currently undergoing an upgrade to enhance your experience.<br />Should you have any questions or product inquiries, please reach out to <a href="mailto:des@piamolifting.co.kr" class="wip-modal-email">des@piamolifting.co.kr</a> for prompt assistance.',
       wipConfirm: "OK",
       drawerAuthBtn: "Doctor License / Buyer Verification",
       verifiedDoctor: "Verified Doctor",
