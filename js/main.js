@@ -12,6 +12,8 @@
   const STORAGE_LANG_KEY = "piamo_lang";
   // 추후 한글(KOR) 버전 오픈 시 true 로 변경하면 헤더/드로어 한·영 전환이 즉시 복구됩니다.
   const ENABLE_KO_LANGUAGE = false;
+  // 추후 CEO 연혁 과거 탭(2001-2010, 1985-2000) 오픈 시 true 로 변경하면 즉시 전환 복구됩니다.
+  const ENABLE_PAST_HISTORY_TABS = false;
 
   const state = {
     lang: "en",
@@ -1464,8 +1466,20 @@
     if (!tabs.length) return;
 
     tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-history-tab");
+      const target = tab.getAttribute("data-history-tab");
+      const isLocked = !ENABLE_PAST_HISTORY_TABS && target !== "2011-present";
+      tab.classList.toggle("is-tab-locked", isLocked);
+      if (isLocked) {
+        tab.setAttribute("aria-disabled", "true");
+      } else {
+        tab.removeAttribute("aria-disabled");
+      }
+
+      tab.addEventListener("click", (e) => {
+        if (isLocked) {
+          e.preventDefault();
+          return;
+        }
         tabs.forEach((t) => {
           const active = t === tab;
           t.classList.toggle("is-active", active);

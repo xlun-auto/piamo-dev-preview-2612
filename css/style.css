@@ -1419,6 +1419,15 @@ body.is-locked {
   color: var(--color-red);
 }
 
+.history-tab.is-tab-locked {
+  cursor: default;
+}
+
+.history-tab.is-tab-locked:hover {
+  border-color: #d4d8de;
+  color: var(--color-text-body);
+}
+
 .history-tab.is-active {
   background-color: var(--color-red);
   border-color: var(--color-red);
