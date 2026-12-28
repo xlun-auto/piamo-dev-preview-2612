@@ -37,7 +37,7 @@
           subtitle: 'ADVANCED <span class="text-red">LIFTING</span> TECHNOLOGY',
         },
         {
-          title: "SINBITA<br />CX 4.4",
+          title: "SINBITA<br />TX 4.4",
           subtitle: "FACE AND BODY MUSCLE LIFTING",
         },
         {
@@ -253,7 +253,7 @@
           subtitle: '첨단 <span class="text-red">리프팅</span> 테크놀로지',
         },
         {
-          title: "SINBITA<br />CX 4.4",
+          title: "SINBITA<br />TX 4.4",
           subtitle: '페이스 &amp; <span class="text-red">바디 머슬 리프팅</span>',
         },
         {
