@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /index.main-backup.html
+Disallow: /index.coming-soon-backup.html
+Disallow: /index.coming-soon-backup2.html
+
+User-agent: Yeti
+Allow: /
+Disallow: /index.main-backup.html
+Disallow: /index.coming-soon-backup.html
+Disallow: /index.coming-soon-backup2.html
+
+Sitemap: https://piamolifting.co.kr/sitemap.xml
