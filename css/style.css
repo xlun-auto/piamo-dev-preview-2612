@@ -715,6 +715,14 @@ body.is-locked {
   max-width: 1440px;
   margin: 0 auto;
   overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.hero-viewport.is-dragging {
+  cursor: grabbing;
 }
 
 .hero-track {
@@ -725,6 +733,18 @@ body.is-locked {
   transition: transform 1.35s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
+.hero-track.is-snap {
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-track.is-snap .hero-slide {
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-track.is-dragging,
+.hero-track.is-dragging .hero-slide,
 .hero-track.is-instant,
 .hero-track.is-instant .hero-slide {
   transition: none !important;
@@ -746,12 +766,19 @@ body.is-locked {
   opacity: 1;
   transform: scale(1);
   filter: none;
-  cursor: default;
+  cursor: grab;
 }
 
 .hero-slide.is-active[data-slide-href],
 .hero-slide.is-active[data-wip-banner] {
-  cursor: pointer;
+  cursor: grab;
+}
+
+.hero-viewport.is-dragging .hero-slide,
+.hero-viewport.is-dragging .hero-slide.is-active,
+.hero-viewport.is-dragging .hero-slide.is-active[data-slide-href],
+.hero-viewport.is-dragging .hero-slide.is-active[data-wip-banner] {
+  cursor: grabbing;
 }
 
 .hero-card {
@@ -783,6 +810,8 @@ body.is-locked {
   height: 100%;
   display: block;
   object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .hero-card--light {

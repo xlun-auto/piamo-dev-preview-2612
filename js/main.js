@@ -1303,14 +1303,21 @@
       });
     };
 
+    const getTargetOffsetX = (tIdx) => {
+      const targetSlide = allSlides[tIdx];
+      if (!targetSlide) return 0;
+      const viewportWidth = viewport.clientWidth;
+      const slideCenter = targetSlide.offsetLeft + targetSlide.offsetWidth / 2;
+      return Math.round(viewportWidth / 2 - slideCenter);
+    };
+
     const positionTrack = (tIdx, instant) => {
       const targetSlide = allSlides[tIdx];
       if (!targetSlide) return;
-      const viewportWidth = viewport.clientWidth;
-      const slideCenter = targetSlide.offsetLeft + targetSlide.offsetWidth / 2;
-      const offsetX = Math.round(viewportWidth / 2 - slideCenter);
+      const offsetX = getTargetOffsetX(tIdx);
 
       if (instant) {
+        track.classList.remove("is-snap");
         track.classList.add("is-instant");
         updateActiveClasses(tIdx);
         track.style.transform = "translate3d(" + offsetX + "px, 0, 0)";
@@ -1338,46 +1345,13 @@
     };
 
     let animFallbackTimer = null;
-    const armAnimFallback = () => {
-      if (animFallbackTimer) window.clearTimeout(animFallbackTimer);
-      animFallbackTimer = window.setTimeout(() => {
-        isAnimating = false;
-        if (trackIndex >= prependCount + count) {
-          trackIndex -= count;
-          positionTrack(trackIndex, true);
-        } else if (trackIndex < prependCount) {
-          trackIndex += count;
-          positionTrack(trackIndex, true);
-        }
-      }, 1450);
-    };
-
-    const moveBy = (delta) => {
-      if (isAnimating) return;
-      isAnimating = true;
-      trackIndex += delta;
-      positionTrack(trackIndex, false);
-      armAnimFallback();
-    };
-
-    const goToReal = (realIdx) => {
-      if (isAnimating) return;
-      const targetTrackIdx = prependCount + realIdx;
-      if (targetTrackIdx === trackIndex) return;
-      isAnimating = true;
-      trackIndex = targetTrackIdx;
-      positionTrack(trackIndex, false);
-      armAnimFallback();
-      startAuto();
-    };
-
-    track.addEventListener("transitionend", (e) => {
-      if (e.target !== track || e.propertyName !== "transform") return;
+    const finishAnimation = () => {
       if (animFallbackTimer) {
         window.clearTimeout(animFallbackTimer);
         animFallbackTimer = null;
       }
       isAnimating = false;
+      track.classList.remove("is-snap");
       // Seamless silent loop snap when reaching cloned edges
       if (trackIndex >= prependCount + count) {
         trackIndex -= count;
@@ -1386,11 +1360,169 @@
         trackIndex += count;
         positionTrack(trackIndex, true);
       }
+    };
+
+    const armAnimFallback = (useSnap) => {
+      if (animFallbackTimer) window.clearTimeout(animFallbackTimer);
+      animFallbackTimer = window.setTimeout(finishAnimation, useSnap ? 600 : 1450);
+    };
+
+    const moveBy = (delta, useSnap) => {
+      if (isAnimating) return;
+      isAnimating = true;
+      track.classList.toggle("is-snap", Boolean(useSnap));
+      trackIndex += delta;
+      positionTrack(trackIndex, false);
+      armAnimFallback(useSnap);
+    };
+
+    const goToReal = (realIdx) => {
+      if (isAnimating) return;
+      const targetTrackIdx = prependCount + realIdx;
+      if (targetTrackIdx === trackIndex) return;
+      isAnimating = true;
+      track.classList.remove("is-snap");
+      trackIndex = targetTrackIdx;
+      positionTrack(trackIndex, false);
+      armAnimFallback(false);
+      startAuto();
+    };
+
+    track.addEventListener("transitionend", (e) => {
+      if (e.target !== track || e.propertyName !== "transform") return;
+      finishAnimation();
     });
+
+    // Pointer drag (PC mouse) & touch swipe (Mobile finger) interaction
+    let activePointerId = null;
+    let isPointerDown = false;
+    let isDragging = false;
+    let dragAxis = null; // null | "x" | "y"
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let baseOffsetX = 0;
+    let dragDeltaX = 0;
+    let suppressClickUntil = 0;
+    let isMouseHovering = false;
+
+    viewport.addEventListener("dragstart", (e) => {
+      e.preventDefault();
+    });
+
+    viewport.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.target && e.target.closest(".hero-arrow, .hero-dot, button, a")) return;
+
+      activePointerId = e.pointerId;
+      isPointerDown = true;
+      isDragging = false;
+      dragAxis = null;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTime = Date.now();
+      dragDeltaX = 0;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isPointerDown || e.pointerId !== activePointerId) return;
+
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (dragAxis === null) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) {
+          // Vertical scroll gesture on touch device: release drag tracking
+          dragAxis = "y";
+          isPointerDown = false;
+          activePointerId = null;
+          return;
+        }
+        dragAxis = "x";
+        isDragging = true;
+        stopAuto();
+
+        // Settle any in-flight transition cleanly so rapid swipes always stay within loop bounds
+        if (isAnimating) {
+          finishAnimation();
+        }
+        baseOffsetX = getTargetOffsetX(trackIndex);
+        viewport.classList.add("is-dragging");
+        track.classList.add("is-dragging");
+        track.classList.remove("is-snap");
+        try {
+          viewport.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+
+      if (dragAxis === "x") {
+        const activeSlide = allSlides[trackIndex];
+        const maxDrag = (activeSlide ? activeSlide.offsetWidth : 600) * 1.15;
+        dragDeltaX = Math.max(-maxDrag, Math.min(maxDrag, dx));
+        track.style.transform = "translate3d(" + Math.round(baseOffsetX + dragDeltaX) + "px, 0, 0)";
+        if (e.pointerType === "mouse") {
+          e.preventDefault();
+        }
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!isPointerDown || e.pointerId !== activePointerId) return;
+
+      try {
+        if (viewport.hasPointerCapture && viewport.hasPointerCapture(e.pointerId)) {
+          viewport.releasePointerCapture(e.pointerId);
+        }
+      } catch (_) {}
+
+      isPointerDown = false;
+      activePointerId = null;
+
+      if (!isDragging) return;
+
+      isDragging = false;
+      dragAxis = null;
+      viewport.classList.remove("is-dragging");
+      track.classList.remove("is-dragging");
+      // Force reflow so the browser commits the dragged transform before starting the snap transition
+      void track.offsetWidth;
+      suppressClickUntil = Date.now() + 350;
+
+      const elapsed = Math.max(1, Date.now() - startTime);
+      const velocity = Math.abs(dragDeltaX) / elapsed; // px/ms
+      const activeSlide = allSlides[trackIndex];
+      const slideWidth = activeSlide ? activeSlide.offsetWidth : 320;
+      const distThreshold = Math.min(100, Math.max(40, slideWidth * 0.12));
+      const isQuickFlick = Math.abs(dragDeltaX) >= 24 && velocity >= 0.35;
+
+      if (e.type !== "pointercancel" && (Math.abs(dragDeltaX) >= distThreshold || isQuickFlick)) {
+        moveBy(dragDeltaX < 0 ? 1 : -1, true);
+      } else if (Math.abs(dragDeltaX) >= 1) {
+        isAnimating = true;
+        track.classList.add("is-snap");
+        positionTrack(trackIndex, false);
+        armAnimFallback(true);
+      } else {
+        positionTrack(trackIndex, true);
+      }
+
+      if (!(e.pointerType === "mouse" && isMouseHovering)) {
+        startAuto();
+      }
+    };
+
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
 
     // Clicking adjacent peeking slide glides it into center; clicking active slide opens WIP notice (or sub-page when linked)
     allSlides.forEach((slide, i) => {
-      slide.addEventListener("click", () => {
+      slide.addEventListener("click", (e) => {
+        if (Date.now() < suppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
         if (i === trackIndex) {
           if (
             slide.hasAttribute("data-wip-banner") &&
@@ -1431,8 +1563,14 @@
       });
     });
 
-    viewport.addEventListener("mouseenter", stopAuto);
-    viewport.addEventListener("mouseleave", startAuto);
+    viewport.addEventListener("mouseenter", () => {
+      isMouseHovering = true;
+      stopAuto();
+    });
+    viewport.addEventListener("mouseleave", () => {
+      isMouseHovering = false;
+      if (!isDragging) startAuto();
+    });
     viewport.addEventListener("focusin", stopAuto);
     viewport.addEventListener("focusout", startAuto);
 
