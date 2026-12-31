@@ -62,11 +62,11 @@
       productHeading: "Product",
       spotHeading: 'Spot of <span class="text-red">PIAMO LIFTING</span>',
       spotDesc:
-        'There are many limitations in expressing the effectiveness of <br class="pc-br" />machine performance both domestically and internationally. <br class="pc-br" />However, we firmly believe that if the treatment method is clearly explained, <br class="pc-br" />consumers will be able to make a decision on their own. <br class="pc-br" />RF is a long-established and proven technology.',
+        'Every area of the face and body has unique anatomical characteristics.<br /><br />PIAMO LIFTING offers a tailored treatment approach designed to <br class="pc-br" />address the specific characteristics of each area, from the face and <br class="pc-br" />arms to the abdomen and legs.',
       viewMorePlus: "view more +",
       techHeading: 'Technology of<br /><span class="text-red">PIAMO LIFTING</span>',
       techDesc:
-        'There are many limitations in expressing the effectiveness of <br class="pc-br" />machine performance both domestically and internationally. <br class="pc-br" />RF is a long-established and proven technology.',
+        'There are many limitations in expressing the effectiveness of <br class="pc-br" />machine performance both domestically and internationally. <br class="pc-br" />However, we firmly believe that if the treatment method is clearly <br class="pc-br" />explained, consumers will be able to make a decision on their own. <br class="pc-br" />RF is a long-established and proven technology.',
       historyEyebrow: "Mr. Won-hee Park",
       historyHeading: '<span class="text-red">PIAMO LIFTING</span><br />CEO\'s History',
       historyIntro:
@@ -277,11 +277,11 @@
       productHeading: "제품 라인업",
       spotHeading: '<span class="text-red">피아모 리프팅</span> 시술 부위',
       spotDesc:
-        '국내외 규정상 장비의 효능을 표현하는 데에는 여러 제약이 따릅니다. <br class="pc-br" />그러나 시술 원리와 적용 부위를 명확히 설명해 드린다면, <br class="pc-br" />의료진과 고객께서 충분히 합리적인 판단을 내리실 수 있다고 확신합니다. <br class="pc-br" />RF는 오랜 임상 역사를 통해 검증된 기술입니다.',
+        '얼굴과 바디의 모든 부위는 고유한 해부학적 특성을 가지고 있습니다.<br /><br />피아모 리프팅은 얼굴과 팔에서 복부, 다리에 이르기까지 <br class="pc-br" />각 부위의 고유한 특성에 맞춘 맞춤형 시술 솔루션을 제공합니다.',
       viewMorePlus: "더보기 +",
       techHeading: '<span class="text-red">피아모 리프팅</span><br />핵심 기술',
       techDesc:
-        '국내외 의료기기 규정 범위 내에서 피아모 리프팅의 <br class="pc-br" />정밀 에너지 제어 기술과 검증된 RF 엔지니어링 원리를 소개합니다.',
+        '국내외 규정상 장비의 효능을 표현하는 데에는 여러 제약이 따릅니다. <br class="pc-br" />그러나 시술 원리와 방법을 명확히 설명해 드린다면, <br class="pc-br" />소비자 스스로 올바른 판단을 내릴 수 있다고 확신합니다. <br class="pc-br" />RF는 오랜 역사와 임상으로 검증된 기술입니다.',
       historyEyebrow: "박원희 대표이사",
       historyHeading: '<span class="text-red">피아모 리프팅</span><br />CEO 연혁',
       historyIntro:
