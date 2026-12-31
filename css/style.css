@@ -1924,7 +1924,7 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   PIAMOLIFTING Certificate (4 top + divider + 3 bottom)
+   PIAMOLIFTING Certificate (3 top + divider + 3 bottom)
    ========================================================================== */
 
 .cert-section {
@@ -1939,7 +1939,8 @@ body.is-locked {
 }
 
 .cert-row--top {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  justify-content: center;
   padding-bottom: 44px;
 }
 
@@ -2427,7 +2428,7 @@ body.is-locked {
   }
 
   .cert-row--top {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .cert-row--bottom {

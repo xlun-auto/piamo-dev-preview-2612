@@ -144,7 +144,6 @@
       certLabels: [
         "Certificate of GMP",
         "Certificate of Registration",
-        "DIÁRIO OFICIAL DA UNIÃO",
         "License for Medical<br />Device Manufacturing",
         "Medical Device<br />Manufacturing License",
         "Certificate of<br />Venture Enterprise",
@@ -360,7 +359,6 @@
       certLabels: [
         "GMP 적합인정서",
         "ISO 품질경영시스템 등록증",
-        "브라질 ANVISA 공식 등록",
         "의료기기 제조업 허가증",
         "의료기기 품목 제조 허가",
         "벤처기업 확인서",
@@ -1949,8 +1947,8 @@
     const staggerGroups = [
       { selector: ".product-grid > .product-card", step: 75, wrap: 3 },
       { selector: ".awards-cards > .award-card", step: 85, wrap: 3 },
-      { selector: ".cert-row--top > *", step: 75, wrap: 4 },
-      { selector: ".cert-row--bottom > *", step: 75, wrap: 4 },
+      { selector: ".cert-row--top > *", step: 75, wrap: 3 },
+      { selector: ".cert-row--bottom > *", step: 75, wrap: 3 },
       { selector: ".mod-card-grid > *", step: 75, wrap: 4 },
       { selector: ".mod-tip-grid > *", step: 75, wrap: 4 },
     ];
