@@ -186,7 +186,7 @@
       msgDocSuccess: "Doctor license verified.",
       msgBuyerError: "Please fill in valid company, registration number, and email.",
       msgBuyerSuccess: "B2B Buyer credentials verified.",
-      pageTitleMain: "피아모리프팅 | PIAMO LIFTING Co.,Ltd. - Advanced Lifting Technology",
+      pageTitleMain: "피아모리프팅 | PIAMO LIFTING Co.,Ltd.",
       drawerNav: {
         "./index.html": "Home",
         "#product": "Product",
@@ -394,7 +394,7 @@
       msgDocSuccess: "의사면허 인증이 완료되었습니다.",
       msgBuyerError: "기업명, 사업자등록번호, 올바른 기업 이메일을 입력해 주세요.",
       msgBuyerSuccess: "바이어 인증이 완료되었습니다.",
-      pageTitleMain: "피아모리프팅 | PIAMO LIFTING Co.,Ltd. - 프리미엄 에스테틱 의료기기",
+      pageTitleMain: "피아모리프팅 | PIAMO LIFTING Co.,Ltd.",
       drawerNav: {
         "./index.html": "홈",
         "#product": "제품 라인업",
