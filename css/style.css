@@ -37,6 +37,12 @@
   --color-dark-btn: #222222;
 
   --font-sans: "Shapiro Variable", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --shapiro-stretch-body: 108%;
+  --shapiro-stretch-tab: 104%;
+  --shapiro-stretch-ui: 112%;
+  --shapiro-stretch-sub: 116%;
+  --shapiro-stretch-heading: 124%;
+  --shapiro-stretch-display: 132%;
   --container-max: 1200px;
   --header-height: 100px;
   --transition: 0.25s ease;
@@ -48,11 +54,12 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-stretch: 100%;
+  font-stretch: var(--shapiro-stretch-body);
   font-synthesis-weight: none;
+  font-feature-settings: "kern" 1, "liga" 1;
   color: var(--color-text);
   background-color: var(--color-bg);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   word-break: keep-all;
   overflow-wrap: break-word;
   overflow-x: hidden;
@@ -2431,6 +2438,12 @@ body.is-locked {
 @media (max-width: 767px) {
   :root {
     --header-height: 68px;
+    --shapiro-stretch-body: 105%;
+    --shapiro-stretch-tab: 100%;
+    --shapiro-stretch-ui: 106%;
+    --shapiro-stretch-sub: 110%;
+    --shapiro-stretch-heading: 114%;
+    --shapiro-stretch-display: 118%;
   }
 
   .container {
@@ -2804,9 +2817,9 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   High-End Medical B2B Typography Tracking Refinement
-   - Tight tracking (-0.025em) for display titles (Plus Jakarta Sans / Pretendard)
-   - Generous tracking (0.08em) for uppercase English sub-labels & menu headers
+   Shapiro Variable Typography Expression (wdth 100%..150% Axis Hierarchy)
+   - Brings out Shapiro's signature architectural extended proportions across
+     headings, sub-labels, numerals, and body copy without breaking layouts
    ========================================================================== */
 
 .hero-card__title,
@@ -2814,8 +2827,39 @@ body.is-locked {
 .intro-statement__title,
 .greeting-title,
 .sub-hero__title,
-.mod-title {
-  letter-spacing: -0.025em;
+.mod-title,
+.wip-modal-title,
+.modal-title {
+  font-stretch: var(--shapiro-stretch-heading);
+  letter-spacing: -0.02em;
+}
+
+.intro-statement__title .text-red {
+  font-stretch: var(--shapiro-stretch-display);
+  letter-spacing: -0.015em;
+}
+
+.hero-card__subtitle,
+.history-eyebrow,
+.awards-eyebrow,
+.patent-eyebrow,
+.greeting-eyebrow,
+.notice-card__title,
+.footer-notice__title,
+.history-item__date,
+.award-card__date,
+.patent-count,
+.sub-feature-card__num,
+.sub-feature-card__title,
+.inquiry-submit-btn {
+  font-stretch: var(--shapiro-stretch-sub);
+}
+
+.history-item__date,
+.award-card__date,
+.patent-count,
+.sub-feature-card__num {
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-card__subtitle,
@@ -2823,5 +2867,27 @@ body.is-locked {
 .awards-eyebrow,
 .drawer-auth-badge,
 .sub-wip-badge {
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
+}
+
+.lang-pill,
+.drawer-acc-trigger,
+.drawer-auth-badge,
+.sub-wip-badge,
+.product-card__btn,
+.btn-outline-sm,
+.footer-btn,
+.footer-copy,
+.history-media__caption-tag,
+.field-label {
+  font-stretch: var(--shapiro-stretch-ui);
+}
+
+.product-card__type-badge {
+  font-stretch: 106%;
+}
+
+.history-tab,
+.company-tab {
+  font-stretch: var(--shapiro-stretch-tab);
 }
