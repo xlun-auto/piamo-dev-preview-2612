@@ -7,6 +7,22 @@
    - Path Rule: Strictly relative paths only
    ========================================================================== */
 
+/* ==========================================================================
+   Self-Hosted Webfont: Shapiro Variable (영문/숫자)
+   - Weight: 300..800 / Width: 100%..150% (표준 자폭 100% 유지로 기존 레이아웃 보존)
+   - Korean Fallback: Pretendard Variable
+   ========================================================================== */
+@font-face {
+  font-family: "Shapiro Variable";
+  src:
+    url("../assets/fonts/ShapiroVariable.woff2") format("woff2"),
+    url("../assets/fonts/ShapiroVariable.woff") format("woff");
+  font-weight: 300 800;
+  font-stretch: 100% 150%;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-red: #d70c18;
   --color-red-dark: #b8111b;
@@ -20,7 +36,7 @@
   --color-border-light: #e5e7eb;
   --color-dark-btn: #222222;
 
-  --font-sans: "Inter", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Shapiro Variable", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --container-max: 1200px;
   --header-height: 100px;
   --transition: 0.25s ease;
@@ -32,6 +48,8 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-stretch: 100%;
+  font-synthesis-weight: none;
   color: var(--color-text);
   background-color: var(--color-bg);
   letter-spacing: -0.02em;
@@ -1057,7 +1075,7 @@ body.is-locked {
   justify-content: center;
   padding-top: 0.4cqw;
   color: #111111;
-  font-family: "Inter", "Pretendard Variable", "Pretendard", sans-serif;
+  font-family: "Shapiro Variable", "Pretendard Variable", "Pretendard", sans-serif;
   font-size: 5.1cqw;
   font-weight: 900;
   line-height: 1;
