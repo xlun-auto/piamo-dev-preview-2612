@@ -45,9 +45,9 @@
           subtitle: "FACE AND BODY MUSCLE LIFTING",
         },
       ],
-      wipTitle: "Scheduled Website Upgrade",
+      wipTitle: "Product & B2B Inquiry",
       wipDesc:
-        'Our website is currently undergoing an upgrade to enhance your experience.<br />Should you have any questions or product inquiries, please reach out to <a href="mailto:des@piamolifting.co.kr" class="wip-modal-email">des@piamolifting.co.kr</a> for prompt assistance.',
+        'Detailed product specifications, clinical materials, and partnership information are provided upon request.<br />Please contact us at <a href="mailto:des@piamolifting.co.kr" class="wip-modal-email">des@piamolifting.co.kr</a> for prompt assistance.',
       wipConfirm: "OK",
       drawerAuthBtn: "Doctor License / Buyer Verification",
       verifiedDoctor: "Verified Doctor",
@@ -261,8 +261,9 @@
           subtitle: '페이스 &amp; <span class="text-red">바디 머슬 리프팅</span>',
         },
       ],
-      wipTitle: "페이지 작업 중입니다.",
-      wipDesc: "보다 나은 서비스를 위해 페이지를 준비하고 있습니다.<br />빠른 시일 내에 찾아뵙겠습니다.",
+      wipTitle: "제품 및 B2B 문의 안내",
+      wipDesc:
+        '상세 제품 사양, 임상 자료 및 파트너십 정보는 요청 시 직접 제공해 드립니다.<br />신속한 안내를 위해 <a href="mailto:des@piamolifting.co.kr" class="wip-modal-email">des@piamolifting.co.kr</a>로 문의해 주세요.',
       wipConfirm: "확인",
       drawerAuthBtn: "의사면허 / 바이어 인증",
       verifiedDoctor: "의료인 인증 완료",
